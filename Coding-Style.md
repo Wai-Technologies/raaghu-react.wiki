@@ -16,7 +16,20 @@ Prettier handles elements of formatting including:
 
 # Other guidelines
 
-**Use camelCase when naming objects, functions, and instances.**
+## JSDoc
+
+Use JSDoc comments for function, interfaces, enums, and classes. Be sure to include comments describing the item's functionality.
+
+In TS files, do not include annotations in your doc comments which TS could infer from the context. These include:
+
+- Type annotations (example: {string} in @param {string} foo)
+- Class-related tags: @class, @member, @abstract, @extends, @constructor, @implements, @member, @memberof, @static, @protected
+- @export, @exports, @async, @constant, @enum, @function, @interface, @readonly, @typedef
+- @private (using @internal is okay to indicate something which is exported from its file is not meant as a public API; not necessary to use on private class members)
+- @this: outside a class, include this: sometype as the first parameter in the function signature (it won't be included at runtime but tells TS the type of this)
+(Exception: If the file is in JS, please DO use the extra type annotations to help with maintainability! This mostly just applies to build scripts.)
+
+## Use camelCase when naming objects, functions, and instances.
 
 This applies regardless of whether the function is internal or exported.
 
@@ -80,3 +93,6 @@ Until all code is updated, please follow the convention for the package you're w
 **Avoid including the words Core, Utility, Common, or Helper in names**
 
 These words are generic and don't convey any meaning; use more descriptive words.
+
+
+
