@@ -1,4 +1,6 @@
-# End-to-End Integration Guide for Raaghu Backend and Frontend Solutions
+# End-to-End Integration Guide :
+
+## Raaghu Backend Solutions
 
 #### 1. Connection String
 Check the connection string in the appsettings.json file under the .Web project.
@@ -95,7 +97,7 @@ Above command will run the following pages
 * rds-page-dashboard
 * rds-page-tenant
 
-# Running the Solution
+### Running the Solution
 
 1. Install Node Module: Use **npm run install-all** to install the required Node.js modules for your project.
 ````bias
