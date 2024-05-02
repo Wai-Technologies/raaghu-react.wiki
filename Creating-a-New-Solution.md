@@ -1,3 +1,5 @@
+# Creating a New Solution
+
 We will use the Raaghu CLI to create a new Raaghu project.
 
 Use the new command of the Raaghu CLI to create a new project:
