@@ -4,7 +4,8 @@
 
 ## Creating a New Solution
 
-- [Creating a New Solution](./Creating-a-New-Solution/#creating-a-new-solution)
+- [Using Package](./Creating-a-New-Solution/#using-package)
+- [Using Source Code](./Creating-a-New-Solution/#using-source-code)
 
 ## Getting Started
 
