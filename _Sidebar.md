@@ -5,5 +5,5 @@
 >  [Creating a New Solution](./Creating a New Solution)
 
 # [Getting Started](./Getting Started)
->[Setup your Enviornment](./Home/#End-to-End Integration Guide)
->[Setup your Enviornment](./Home/#Running the Solution)
+>[Setup your Enviornment](./Getting Started/#End-to-End Integration Guide)
+>[Setup your Enviornment](./Getting Started/#Running the Solution)
