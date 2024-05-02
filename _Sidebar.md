@@ -18,7 +18,7 @@
 
 ## Contributing
 - [CLA](./Contributing/#contribution-license-agreement)
-
+- [Solution Struture](./Solution-Structure)
 ## Coding guidelines
 * [Coding Style](./Coding-Style)
 * [React Guidelines](./React-Guidelines)
