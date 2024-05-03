@@ -11,7 +11,7 @@ React exposes a special [ref prop](https://reactjs.org/docs/refs-and-the-dom.htm
 
 * For intrinsic/native elements such as <div> or <a>, it returns a reference to the underlying HTML/DOM element object, allowing you access to its API.
 * For class components, it exposes the class instance and its public API.
-* For function components, it returns nothing by default, but Fluent UI components use [React.forwardRef](https://reactjs.org/docs/reactapi.html#reactforwardref) to expose a reference to the component's root DOM element.
+* For function components, it returns nothing by default, but components use [React.forwardRef](https://reactjs.org/docs/reactapi.html#reactforwardref) to expose a reference to the component's root DOM element.
 
 
 **Although it's possible to access a class component's public API using ref, we don't recommend this:**
@@ -28,7 +28,7 @@ There ARE limited cases where a component should expose a public API contract. I
 1. Exposing a focus method (or similar)
 2. Accessing current values of uncontrolled prop values (such as the current value of a TextField)
 
-In Fluent UI React, we do the following for components which expose an imperative API surface:
+In Raaghu React, we do the following for components which expose an imperative API surface:
 
 1. Define an I{ComponentName} interface which only exposes the methods intended to be supported.
 2. Add a prop componentRef?: IRefObject<IComponentName>
@@ -67,7 +67,7 @@ This section is about how to set up **componentRef** for a new component, not ho
 
 For function component, use **useImperativeHandle**. (As a bonus, this example also shows how to use **forwardRef**.) For class components, use **initializeComponentRef**.
 ````bias
-import { IRefObject } from '@fluentui/react/lib/Utilities';
+import { IRefObject } from '@raaghu/react/lib/Utilities';
 
 interface IFoo {
   focus(): void;
@@ -89,7 +89,7 @@ const FooFunc: React.FunctionComponent<IFooProps> = React.forwardRef<HTMLDivElem
   return <div>...</div>;
 }
 
-import { initializeComponentRef } from '@fluentui/react/lib/Utilities';
+import { initializeComponentRef } from '@raaghu/react/lib/Utilities';
 
 class FooClass extends React.Component {
   constructor(props) {
