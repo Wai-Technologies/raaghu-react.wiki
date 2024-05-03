@@ -70,7 +70,7 @@ const Template: ComponentStory<typeof RdsButton> = (args) => (
 ````
 create the multiple stoires for button elements.
 
-Default state of button shoing in below
+Default state of button showing in below
 ````bias
 export const Default = Template.bind({});
 Default.args = {
@@ -81,7 +81,7 @@ Default.args = {
     showLoadingSpinner:true,
 };
 ````
-Disbaled state of button shoing in below
+Disbaled state of button showing in below
 ````bias
 export const Disable = Template.bind({});
 Disable.args = {
