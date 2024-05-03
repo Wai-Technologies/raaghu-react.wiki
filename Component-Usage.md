@@ -21,7 +21,7 @@ import { Route } from './router';
 // Specify what to render by providing a Component
 <Link as={Route} onClick={() => alert('Hello')} />;
 ````
-If your link has complex children that also require onClick you might run into trouble when Fluent UI React renders a button as a child of a button. In that case you could override the HTML component of the parent by providing the as prop.
+If your link has complex children that also require onClick you might run into trouble when Raaghu React renders a button as a child of a button. In that case you could override the HTML component of the parent by providing the as prop.
 ````bias
 // Specify what to render by providing an HTML tag name
 <Link as="div" onClick={() => alert('Hello')}>
