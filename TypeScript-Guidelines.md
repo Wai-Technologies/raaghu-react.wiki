@@ -4,21 +4,21 @@ Module and classes should only have a single purpose. It is a code smell when we
 
 Having a single purpose makes the code more easily testable. Often complex classes which do many things will retain internal state that makes things difficult to mock or to cover every permutation.
 
-## Be wary of your browser matrix (Fluent UI React must support IE 11)
-IE11 does not support most ES6+ features natively. The unsupported features fall into two categories: **APIs** which require polyfills and **must not** be used in published Fluent UI React code, and **syntax** which TypeScript can transpile out.
+## Be wary of your browser matrix (Raaghu React must support IE 11)
+IE11 does not support most ES6+ features natively. The unsupported features fall into two categories: **APIs** which require polyfills and **must not** be used in published Raaghu React code, and **syntax** which TypeScript can transpile out.
 
 (Exception: code which runs in a Node environment, primarily tests and build scripts, can use ES6+ features.)
 
 ## APIs
 
-Published Fluent UI React code **must not** use ES6+ APIs which IE11 doesn't support, including (but not limited to) **[].find**, **WeakMap**, **IntersectionObserver**, **Promise**, **Object.assign**, and some features in Map. We do not provide polyfills and can't assume our consumers will do so.
+Published Raaghu React code **must not** use ES6+ APIs which IE11 doesn't support, including (but not limited to) **[].find**, **WeakMap**, **IntersectionObserver**, **Promise**, **Object.assign**, and some features in Map. We do not provide polyfills and can't assume our consumers will do so.
 
 Some of these can fail type checking if you set your lib in tsconfig.json to ["es5", "dom"] only.
 
 [caniuse.com](https://caniuse.com/) and [these comprehensive compatibility tables](http://kangax.github.io/compat-table/es6/) are good resources for determining browser support.
 
 ### Syntax
-IE11 also doesn't support certain ES6+ syntax, such as classes and async functions. However, these are safe to use in published Fluent UI React code because TypeScript transpiles them down into ES5-compatible constructs.
+IE11 also doesn't support certain ES6+ syntax, such as classes and async functions. However, these are safe to use in published Raaghu React code because TypeScript transpiles them down into ES5-compatible constructs.
 
 # React guidelines
 
@@ -197,7 +197,7 @@ for (let key of Object.keys(bar)) {
 }
 ````
 ## Avoid default exports
-We typically don't use default exports in Fluent UI React. If you do want to export something as default, you should also export it as a named entity.
+We typically don't use default exports in Raaghu React. If you do want to export something as default, you should also export it as a named entity.
 
 ````bias
 // Good
