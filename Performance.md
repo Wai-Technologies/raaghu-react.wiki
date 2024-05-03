@@ -2,7 +2,7 @@ This document describes good/bad practices for performance. If you have any conc
 
 ## Styles prop
 
-Fluent V7 components support styles prop for you to customize styles. It can impact performance negatively if it's constantly mutating on every render. This is because if styles is changed by reference, styles need to be recalculated with a cost.
+Raaghu components support styles prop for you to customize styles. It can impact performance negatively if it's constantly mutating on every render. This is because if styles is changed by reference, styles need to be recalculated with a cost.
 
 Styles is an object.
 
@@ -44,7 +44,7 @@ const App = () => {
 
 With memoization.
 ````bias
-import { memoizeFunction } from '@fluentui/react/lib/Utilities';
+import { memoizeFunction } from '@raaghu/react/lib/Utilities';
 
 const getCheckboxStyles = memoizeFunction(background => ({ root: { background } }));
 
