@@ -97,8 +97,9 @@ Control allows you to tweak and customize the properties or props of a component
 
 There is control pannel in storybook UI. It will show the multiple control.
 
-![Control pannel](https://raaghustorageaccount.blob.core.windows.net/raaghu-docs/storybook-control.png)
+![fe17ad99-a564-4927-adc5-f983ca9482b4](https://github.com/Wai-Technologies/raaghu-react/assets/157368672/254dd0bc-e6af-4bc5-9b68-ac1910fdd90c)
+
 
 #### DOCS
 Documentation in Storybook is often generated using addons like @storybook/addon-docs. It allows you to write documentation for your components directly within your story files using a combination of Markdown and TSX. This documentation can be accessed from the Storybook interface, making it easier for developers to understand how to use your components.
-![Docs](https://raaghustorageaccount.blob.core.windows.net/raaghu-docs/storybook-docs.png)
+![80ec292d-208a-4719-8e1e-2c098c7289fd](https://github.com/Wai-Technologies/raaghu-react/assets/157368672/36d425a8-f002-4cf8-9521-37f5398f0202)
