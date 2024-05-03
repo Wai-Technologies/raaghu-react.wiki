@@ -1,6 +1,7 @@
-##  Configuration
+##  Home
 
- - [Setup your Enviornment](./Configuration/#setup-your-development-environment)
+ - [Introduction](./Home/#Introduction)
+ - [Setup your Enviornment](./Home/#setup-your-development-environment)
 
 ## Creating a New Solution
 
