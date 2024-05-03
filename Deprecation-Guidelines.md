@@ -40,7 +40,7 @@ constructor(props: IPersonaCoinProps) {
 ````
 11. warnDeprecations will most likely cause deprecated tests to fail. Override the warning callback as follows:
 ````bias
-// or @fluentui/utilities in 8+
+// or @raaghu/utilities in 8+
 import { setWarningCallback } from '@uifabric/utilities';
 
 describe('PersonaCoint', () => {
