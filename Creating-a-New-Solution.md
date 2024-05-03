@@ -7,6 +7,7 @@ dotnet tool install --global Waiin.Raaghu.Cli
 
 ## Using Source Code
 
+1. Run the following command:
 ````bias
 dotnet tool install --global Waiin.Raaghu.Cli
 ````
