@@ -29,7 +29,7 @@ import {RdsButton} from "@waiin/raaghu-react";
 ````
 ![image](https://github.com/user-attachments/assets/6bee40e4-6ebf-4d43-850e-491dbea2f882)
 
-  > - First, import the component inside your file before using it.
+   - First, import the component inside your file before using it.
 
 - 2. Using it Inside the Component:
 
