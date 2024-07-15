@@ -32,6 +32,8 @@ import {RdsButton} from "@waiin/raaghu-react";
   > - First import it inside our component and then we can use it.
 
 - How to Use it inside the component :
+
+
 ![image](https://github.com/user-attachments/assets/56440ec6-3250-448d-9b95-90a83898ea7c)
 - Through Above Image you can see how to use.
 
