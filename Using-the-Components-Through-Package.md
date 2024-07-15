@@ -1,43 +1,42 @@
-## Using Package
+# Using Package
 
 > **Pre-Requirements:**
 > - [Node v16 or v18](https://nodejs.org/en) should be installed.
-> - [Yarn v1.20+ (not v2)^1](https://classic.yarnpkg.com/en/docs/install#windows-stable) or npm v6+ (already installed with Node).
-> - The Project you are using should be of **Vite**.
+> - [Yarn v1.20+ (not v2)](https://classic.yarnpkg.com/en/docs/install#windows-stable) or npm v6+ (already included with Node).
+> - The project you are using should be set up with **Vite**.
 
 ## Install Theme NPM Package
 
-````bias
-npm i @waiin/raaghu-react
+```bash
+npm install @waiin/raaghu-react
 ````
- - You can visit the link for more info about the package [@waiin/raaghu-react](https://www.npmjs.com/package/@waiin/raaghu-react)
+ - For more information about the package, visit [@waiin/raaghu-react](https://www.npmjs.com/package/@waiin/raaghu-react)
 
-## Import Into main.ts for adding raaghu-react-theme 
+## Import Into **main.ts** to Add Raaghu React Theme
  
-> - Once the package is install you need to import it into your main.ts file.
+> - Once the package is installed, import it into your main.ts file:
 ````bias
 import '@waiin/raaghu-react-themes/build/styles/default.css'
  ````
-## How to Use ?
+## How to Use?
 
-- First we need to import it inside our file:
+- 1. Import the Component:
 
-for example :
+For example:
 
 ````bias
 import {RdsButton} from "@waiin/raaghu-react";
 ````
 ![image](https://github.com/user-attachments/assets/6bee40e4-6ebf-4d43-850e-491dbea2f882)
 
-  > - First import it inside our component and then we can use it.
+  > - First, import the component inside your file before using it.
 
-- How to Use it inside the component :
-
+- 2. Using it Inside the Component:
 
 ![image](https://github.com/user-attachments/assets/56440ec6-3250-448d-9b95-90a83898ea7c)
-- Through Above Image you can see how to use it.
+- The image above shows how to use the component.
 
-### Below is the image that show you the how to import and use it.
+### Summary of Importing and Using.
 
 ![image](https://github.com/user-attachments/assets/a74176d4-2f74-48ec-8041-18a5b8a600c1)
 
