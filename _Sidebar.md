@@ -6,7 +6,6 @@
 ## Creating a New Solution
 
 - [Using Package](./Creating-a-New-Solution/#using-package)
-- [Using Source Code](./Creating-a-New-Solution/#using-source-code)
 
 ## Getting Started
 
