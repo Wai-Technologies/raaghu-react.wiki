@@ -35,7 +35,7 @@ import {RdsButton} from "@waiin/raaghu-react";
 
 
 ![image](https://github.com/user-attachments/assets/56440ec6-3250-448d-9b95-90a83898ea7c)
-- Through Above Image you can see how to use.
+- Through Above Image you can see how to use it.
 
 ### Below is the image that show you the how to import and use it.
 
