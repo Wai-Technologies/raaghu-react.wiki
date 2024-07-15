@@ -3,9 +3,9 @@
  - [Introduction](./Home/#Introduction)
  - [Setup your Enviornment](./Home/#setup-your-development-environment)
 
-## Creating a New Solution
+## Using the Components Through Package
 
-- [Using Package](./Creating-a-New-Solution/#using-package)
+- [Using Package](./Using-the-Components-Through-Package/#using-package)
 
 ## Getting Started
 
