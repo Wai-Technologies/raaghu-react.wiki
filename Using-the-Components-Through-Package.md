@@ -7,4 +7,6 @@
 
 ## Install Theme NPM Package
 
+````bias
 npm i @waiin/raaghu-react
+````
