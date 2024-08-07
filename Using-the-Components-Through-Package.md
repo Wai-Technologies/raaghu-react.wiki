@@ -15,7 +15,7 @@ npm install @waiin/raaghu-react
 ```bash
 npm i @waiin/raaghu-react-themes
 ```
-
+ - For more information about the package, visit [@waiin/raaghu-react-themes](https://www.npmjs.com/package/@waiin/raaghu-react-themes)
 ## Import Into **main.ts** to Add Raaghu React Theme
  
 > - Once the package is installed, import it into your main.ts file:
