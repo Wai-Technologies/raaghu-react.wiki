@@ -5,12 +5,16 @@
 > - [Yarn v1.20+ (not v2)](https://classic.yarnpkg.com/en/docs/install#windows-stable) or npm v6+ (already included with Node).
 > - The project you are using should be set up with **Vite**.
 
-## Install Theme NPM Package
+## Install NPM Package
 
 ```bash
 npm install @waiin/raaghu-react
 ````
  - For more information about the package, visit [@waiin/raaghu-react](https://www.npmjs.com/package/@waiin/raaghu-react)
+## Install Theme NPM Package
+```bash
+npm i @waiin/raaghu-react-themes
+```
 
 ## Import Into **main.ts** to Add Raaghu React Theme
  
