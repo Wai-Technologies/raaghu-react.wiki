@@ -54,10 +54,35 @@ users/abhishek/task/creating-sidebar-component.
 Once your branch is created, you’re all set to start coding. Don’t hesitate to use the Wiki for guidance on development. If you need help with the project structure or components, the Wiki has plenty of resources to help you along the way.
 
 ---
-### Step 7: Submit a Pull Request
+## Step 7: Submit a Pull Request
 
-When your task is complete, commit your changes and submit a Pull Request (PR) to the development branch. Our team will review your work and, if everything looks good, we’ll merge it into the project.
+When your task is complete, commit your changes and submit a Pull Request (PR) to the `development` branch. Our team will review your work and, if everything looks good, we’ll merge it into the project.
 
+### Pull Request Format
+
+When submitting your PR, please follow this format to ensure clarity and consistency:
+
+1. **Title:**
+   - Clearly describe what the PR addresses or solves.
+   - Use the format: `Completed Task: Brief Summary`
+     - Example: `Completed Task: Added Sidebar Component`
+
+2. **Description:**
+   - Provide a detailed description of the work done in the PR.
+   - Include the following:
+     - **Summary of changes**: What has been implemented or fixed.
+     - **Issue reference**: If the PR is related to a specific issue, link it.
+     - **Additional context**: Any other details that might help in understanding the PR.
+
+3. **Screenshots:**
+- Include relevant screenshots or GIFs demonstrating the functionality of the feature or bug fix. This helps reviewers quickly understand the changes made.
+
+4. **Checklist:**
+- Make sure to include the following checklist in your PR to ensure that everything has been covered:
+
+In below image you can see the example for the Pull Request:
+
+![image](https://github.com/user-attachments/assets/d4a9a3e6-32d8-43c0-a442-8cb928d64bf0)
 
 ***
 
