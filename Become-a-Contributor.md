@@ -12,7 +12,7 @@ To begin, navigate to the [Raaghu React GitHub Repository](https://github.com/Wa
 
 ### Step 2: Go to the Contributor Section
 
-Once you’re on the repository page, click on the [**Wiki**](https://github.com/Wai-Technologies/raaghu-react/wiki) tab. Inside the Wiki, look for the **Contributors** section and open it.
+Once you’re on the repository page, click on the [**Wiki**](https://github.com/Wai-Technologies/raaghu-react/wiki) tab. Inside the Wiki, look for the [**Contributors**](https://github.com/Wai-Technologies/raaghu-react/wiki/Become-a-Contributor) section and open it.
 
 ---
 
@@ -62,4 +62,4 @@ When your task is complete, commit your changes and submit a Pull Request (PR) t
 ***
 
 # **Congratulations!**
-Once your Pull Request is merged, you’ll officially become a contributor to Raaghu React! Thank you for being a part of this project. We look forward to seeing your contributions grow.
+Once your Pull Request is merged, you’ll officially become a contributor to Raaghu React Design System! Thank you for being a part of this project. We look forward to seeing your contributions grow.
