@@ -1,8 +1,8 @@
 # How to Become a Contributor to Raaghu React
 
-Welcome to the **Raaghu React** project! We’re excited to have you join us. Whether you’re an experienced developer or just starting out, contributing to an open-source project has never been easier. Follow the steps below to become an official contributor to **Raaghu React**.
+Welcome to the **Raaghu React Design System**! We’re excited to have you join us. Whether you’re an experienced developer or just starting out, contributing to an open-source project has never been easier. Follow the steps below to become an official contributor to **Raaghu React Design System**.
+***
 
----
 
 ### Step 1: Access the Raaghu React GitHub Repository
 
@@ -31,7 +31,7 @@ After you gain access, you can clone the repository to your local machine to sta
 ```bash
 https://github.com/Wai-Technologies/raaghu-react.git
 ```
-
+---
 ### Step 5: Create a New Branch
 
 Before making any changes, create a new branch from the development branch. Your branch name should follow this format:
@@ -48,11 +48,14 @@ users/abhishek/task/creating-sidebar-component.
 
 * Use lowercase letters only.
 * Include slashes and dashes exactly as shown.
+---
 
 ### Step 6: Start Working on Your Task
 Once your branch is created, you’re all set to start coding. Don’t hesitate to use the Wiki for guidance on development. If you need help with the project structure or components, the Wiki has plenty of resources to help you along the way.
 
-Step 7: Submit a Pull Request
+---
+### Step 7: Submit a Pull Request
+
 When your task is complete, commit your changes and submit a Pull Request (PR) to the development branch. Our team will review your work and, if everything looks good, we’ll merge it into the project.
 
 
