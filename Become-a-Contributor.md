@@ -75,7 +75,7 @@ When submitting your PR, please follow this format to ensure clarity and consist
      - **Additional context**: Any other details that might help in understanding the PR.
 
 3. **Screenshots:**
-- Include relevant screenshots or GIFs demonstrating the functionality of the feature or bug fix. This helps reviewers quickly understand the changes made.
+- Include relevant screenshots demonstrating the functionality of the feature or bug fix. This helps reviewers quickly understand the changes made.
 
 4. **Checklist:**
 - Make sure to include the following checklist in your PR to ensure that everything has been covered:
