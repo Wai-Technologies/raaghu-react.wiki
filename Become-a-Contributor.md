@@ -1,6 +1,6 @@
-# How to Become a Contributor to Raaghu React
+# How to Become a Contributor to Raaghu Design System
 
-Welcome to the ** Raaghu Design System**. We’re really excited to have you here! If you’ve ever wanted to be part of an open-source project, this is your chance. It’s super easy. Whether you’re an experienced developer or just starting out, we’ve made the process simple for everyone. So, let’s get you ready to become part of this amazing community and start contributing today!"
+Welcome to the **Raaghu Design System**. We’re really excited to have you here! If you’ve ever wanted to be part of an open-source project, this is your chance. It’s super easy. Whether you’re an experienced developer or just starting out, we’ve made the process simple for everyone. So, let’s get you ready to become part of this amazing community and start contributing today!"
 
 ***
 
@@ -36,14 +36,26 @@ https://github.com/Wai-Technologies/raaghu-react.git
 
 Before making any changes, create a new branch from the development branch. Your branch name should follow this format:
 
+For tasks, use:
+
 ```bash
-users/your-name/task-describe-the-task
+users/your-name/task-brief-description
 ```
 
 For example:
 
 ```bash
-users/abhishek/task/creating-sidebar-component. 
+users/abhishek/task-creating-sidebar-component 
+```
+For bug fixes, use:
+```bash
+users/your-name/bug-brief-description
+```
+
+For example:
+
+```bash
+users/abhishek/bug-fix-sidebar-overflow
 ```
 
 * Use lowercase letters only.
@@ -64,8 +76,12 @@ When submitting your PR, please follow this format to ensure clarity and consist
 
 1. **Title:**
    - Clearly describe what the PR addresses or solves.
-   - Use the format: `Completed Task: Brief Summary`
+   - Use the format:
+     1. For Task: `Completed Task: Brief Summary`
      - Example: `Completed Task: Added Sidebar Component`
+     2. For Bug: `Resolved Bug: Bug Summary`
+     - Example: `Resolved Bug: Fixed Sidebar Overflow on Small Screens
+ `
 
 2. **Description:**
    - Provide a detailed description of the work done in the PR.
