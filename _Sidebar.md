@@ -35,4 +35,4 @@
 * [Deprecation guidelines](./Deprecation-Guidelines)
 
 ## Contributors
-* [Become a Contributor](./Become a Contributor)
+* [Become a Contributor](./Become-a-Contributor)
