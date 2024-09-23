@@ -33,3 +33,6 @@
 * [Component design](./Component-Design)
 * [Component usage](./Component-Usage)
 * [Deprecation guidelines](./Deprecation-Guidelines)
+
+## Contributors
+* [Become a Contributor](./Become a Contributor)
