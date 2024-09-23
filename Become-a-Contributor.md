@@ -1,8 +1,8 @@
 # How to Become a Contributor to Raaghu React
 
-Welcome to the **Raaghu React Design System**! We’re excited to have you join us. Whether you’re an experienced developer or just starting out, contributing to an open-source project has never been easier. Follow the steps below to become an official contributor to **Raaghu React Design System**.
-***
+Welcome to the ** Raaghu React Design System**. We’re really excited to have you here! If you’ve ever wanted to be part of an open-source project, this is your chance. It’s super easy. Whether you’re an experienced developer or just starting out, we’ve made the process simple for everyone. So, let’s get you ready to become part of this amazing community and start contributing today!"
 
+***
 
 ### Step 1: Access the Raaghu React GitHub Repository
 
