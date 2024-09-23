@@ -20,7 +20,7 @@ Once you’re on the repository page, click on the [**Wiki**](https://github.com
 
 On the Contributor page, you will find a tab labeled **Become a Contributor**. Click on it, and you’ll be directed to a form that you need to fill out. Once submitted, you’ll receive access to the repository within 24 hours.
 
- [**Become a Contributor**](https://forms.office.com/Pages/ResponsePage.aspx?id=nEr6LW6UGkiKN2gXzr0IrDk_LaZV0hFhKE3DTwyjX9URVdHVVZVN0ZKQVhMWklOVVQzWlZaODBDOS4u)
+ [**Become a Contributor**](https://forms.office.com/Pages/ResponsePage.aspx?id=nEr6LW6UGkiKN2gXzr0IrDk-_LaZV0hFhKE3DTwyjX9URVdHVVZVN0ZKQVhMWklOVVQzWlZaODBDOS4u)
 
 ---
 
