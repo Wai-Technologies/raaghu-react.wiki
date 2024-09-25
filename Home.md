@@ -1,6 +1,6 @@
 ## Introduction 
 
-**Raaghu Design System** is an React based micro front-end design system. Raaghu Design System employs React, Vite, TypeScript, Million, Boostrap5 and Storybook features to develop highly customizable UI application shells, layouts, elemets and components. Raaghu Design System provides as a online repository for the developers containing the elements, components, map and charts.
+**Raaghu**,a React based design system, employs React, Vite, TypeScript, Million, Boostrap5 and Storybook features to develop highly customizable UI application shells, layouts, elemets and components. Raaghu Design System provides as a online repository for the developers containing the elements, components, map and charts.
 
 Through the **storybook** you can visualize and navigate around the features of the Raaghu Design System. Snippets for the elements allow you to test and design your UI faster and efficiently.
 
