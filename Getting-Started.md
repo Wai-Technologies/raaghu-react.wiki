@@ -1,71 +1,82 @@
-## Creating the Solution :
+## Running the Solution
 
-**Setup Your Development Environment**
+This page covers running the `raaghu-react` source repository itself — for using the published package in your own app instead, see [Using Package](./Using-the-Components-Through-Package).
 
- > The following tools should be installed on your development machine:
+### Prerequisites
 
-- An IDE (e.g. [Visual Studio](https://visualstudio.microsoft.com/vs/)) that supports [.NET 8.0+](https://dotnet.microsoft.com/en-us/download/dotnet) development.
+See [Setup Your Development Environment](./Home#setup-your-development-environment) — Node.js 20.19+/22.12+ and npm 9+.
 
-- [Node v16 or v18](https://nodejs.org/en)
+### Clone and install
 
-- [Yarn v1.20+ (not v2)^1](https://classic.yarnpkg.com/en/docs/install#windows-stable) or npm v6+ (already installed with Node)
+```bash
+git clone https://github.com/Wai-Technologies/raaghu-react.git
+cd raaghu-react
+npm install
+```
 
-- [ABP CLI](https://docs.abp.io/en/abp/latest/CLI) (command line interface that is used to automate some common tasks for ABP based solutions)
+This installs dependencies for the root package and the `raaghu-pages` workspace in one step (declared via `"workspaces": ["raaghu-pages"]` in `package.json`).
 
->  **Note:** Please check if you have access to Raaghu Portal with your Admin before proceeding ahead.
+### Run the demo app (Vite dev server)
 
-## Install the Raaghu CLI
-Raaghu CLI is a command line interface that is used to automate some common tasks for Raaghu based solutions.
+```bash
+npm run dev
+```
 
-### You need to install the CLI using the following command:
-````bias
-dotnet tool install -g Waiin.Raaghu.Cli
-````
-````bias
-dotnet tool install --global Waiin.Raaghu.Cli
-````
-### If you've already installed, you can update it using the following command:
-````bias
-dotnet tool update -g Waiin.Raaghu.Cli
-````
-````bias
-dotnet tool update --global Waiin.Raaghu.Cli
-````
-### Creating the React Solution :
+Starts the Vite dev server for the root package.
 
-````bias
-raaghu create --React
-````
-## Running the Storybook:
+To run the `raaghu-pages` demo app specifically (a Vite app that showcases `RdsCompAppShell` and other layouts):
 
-1. Install Node Module: Use **npm run install-all** to install the required Node.js modules for your project.
-````bias
-npm run install-all
-````
-2. Run the Storybook: Execute **npm run storybook** to start the Storybook development server.
-````bias
+```bash
+npm run pages:dev
+```
+
+### Run Storybook
+
+```bash
 npm run storybook
-````
-3. Build Storybook: Generate a production build of Storybook using **npm run build-storybook**.
-````bias
-npm run build-storybook
-````
-4. Check the npm package: Build your project using **npm run build**, which typically compiles your code and assets for deployment.
-````bias
-npm run build-storybook
-````
-## Running the Pages:
+```
 
-1. Using a tool named "raaghu" to create 
-````bias
-raaghu create --React
-````
-2. Running an npm command to install dependencies 
-````bias
-npm run install -all
-````
-3. Running the pages using following command:
-````bias
-npm run pages
-````
-![b1ef5ed6-dec0-45eb-93af-68017dfeab78](https://github.com/Wai-Technologies/raaghu-react/assets/157368672/9282eaaf-f9ef-49b3-b303-8bc622750341)
+Starts Storybook on port `6006` — this is the primary way to browse and test individual elements/components in isolation.
+
+```bash
+npm run build-storybook
+```
+
+Generates a static production build of Storybook.
+
+### Run tests
+
+```bash
+npm run test              # Jest unit tests
+npm run test:watch        # Jest in watch mode
+npm run test:coverage     # Jest with coverage report
+npm run test:storybook    # Vitest-based Storybook interaction tests
+```
+
+### Build
+
+```bash
+npm run build          # builds the library (Vite build + type declarations)
+npm run pages:build    # builds the raaghu-pages demo app
+```
+
+### Lint and type-check
+
+```bash
+npm run lint
+npm run type-check
+```
+
+### Other useful scripts
+
+| Script | Purpose |
+|---|---|
+| `npm run clean` | Removes `node_modules`, `dist`, `storybook-static`, `package-lock.json` |
+| `npm run clean:install` | Runs `clean` then reinstalls |
+| `npm run preview` | Previews the production build locally |
+
+See `package.json` → `scripts` for the full, up-to-date list.
+
+### Note on the Raaghu CLI
+
+If you're building against a **commercial ABP/ASP.NET Zero backend**, a separate paid Raaghu CLI (`Waiin.Raaghu.Cli`, a .NET global tool) exists for scaffolding that integration — see [raaghu.ai/cli](https://raaghu.ai/cli) for details. It is unrelated to using this open-source `raaghu-react` repo or npm package, and is not required for anything on this page.
