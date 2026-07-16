@@ -1,105 +1,93 @@
 # Storybook
-Through the **storybook** you can visualize and navigate around the features of the raaghu. Snippets for the elements allow you to test and design your UI faster and efficiently.
-You can further customize and extend Storybook to suite your project's needs. The .storybook directory will contain configuration files, and you can customize Storybook's appearance, add addons, and more.
-In Storybook, components are often organized into "stories" to showcase their different states, variations, and use cases. Storybook provides a way to visually document and test your components in isolation. Button elements are a common example for creating stories in Storybook.
-create the stories file for perticular elements uisng filename.stories. storybook provide by default code in file creation.
-````bias
-import React from 'react';
-import { Story, Meta } from '@storybook/react';
 
-import MyComponent from './MyComponent'; // Import your component
+Through **Storybook** you can visualize and navigate around the features of Raaghu. Snippets for the elements allow you to test and design your UI faster and efficiently. You can further customize and extend Storybook to suit your project's needs — the `.storybook` directory contains configuration files, where you can customize Storybook's appearance, add addons, and more.
 
-export default {
-  title: 'MyComponent',
-  component: MyComponent,
-} as Meta;
+In Storybook, components are organized into **stories** to showcase their different states, variations, and use cases. Storybook provides a way to visually document and test your components in isolation. Button is a common example for creating stories.
 
-const Template: Story = (args) => <MyComponent {...args} />;
+Every story file follows a few conventions (see `CONTRIBUTING.md`):
 
-export const Default = Template.bind({});
-Default.args = {
-  // Add default props here
-};
-````
-So take the example as button element. create the button.stories file.
+- Import from `@storybook/react-vite` — **not** `@storybook/react`.
+- Include `tags: ['autodocs', 'stable']` (or `'beta'` for new/experimental components).
+- Use the CSF3 object syntax (`Meta` / `StoryObj`) — the older `Template.bind({})` pattern is deprecated and won't type-check against this project's Storybook version.
 
-![Image](https://raaghustorageaccount.blob.core.windows.net/raaghu-docs/storybook-button.png)
+Create a `rds-{component}.stories.tsx` file next to the component. Here's the current pattern, based on the actual `rds-button.stories.tsx`:
 
-Replace MyComponent with the actual name of your component. This example assumes your component is named MyComponent.
+```tsx
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import RdsButton from './rds-button';
 
-Run Storybook, and you should see your component story in the Storybook UI.
-
-Add more stories as needed for other components in your project.
-
-That's it! You now have a Storybook set up with React and TypeScript, and you can use it to document and showcase your components. Make sure to customize the Storybook configurations and your
-
-Those are the control and action passing thoeugh the argTypes, here is example for button element.
-````bias
-export default {
-    title: "Elements/Button",
-    component: RdsButton,
-    argTypes: {
-        colorVariant: {
-            options: [
-                "primary",
-                "secondary",
-                "success",
-                "info",
-                "warning",
-                "danger",
-                "dark",
-                "light",
-            ],
-            control: { type: "select" },
-        },
-        size: {
-            options: ["small", "medium", "large"],
-            control: { type: "select" },
-        },
-        tooltipPlacement: {
-            options: ["top", "bottom", "right", "left"],
-            control: { type: "radio" },
-            if: { arg: 'tooltip' }
-        },
+const meta: Meta<typeof RdsButton> = {
+  title: 'Elements/Button',
+  component: RdsButton,
+  tags: ['autodocs', 'stable'],
+  argTypes: {
+    text: {
+      control: 'text',
+      description: 'The text to display on the button',
     },
-} as ComponentMeta<typeof RdsButton>;
-
-const Template: ComponentStory<typeof RdsButton> = (args) => (
-    <RdsButton {...args} />
-);
-````
-create the multiple stoires for button elements.
-
-Default state of button showing in below
-````bias
-export const Default = Template.bind({});
-Default.args = {
-    colorVariant: "primary",
-    label: "BUTTON",
-    block: false,
-    size: "medium",
-    showLoadingSpinner:true,
+    style: {
+      control: 'select',
+      options: ['filled', 'outlined', 'transparent'],
+      description: 'The style of the button',
+    },
+    color: {
+      control: 'select',
+      options: ['primary', 'secondary', 'error', 'warning', 'info', 'success'],
+      description: 'The color of the button',
+    },
+    size: {
+      control: 'select',
+      options: ['small', 'medium', 'large'],
+      description: 'The size of the button',
+    },
+    disabled: {
+      control: 'boolean',
+      description: 'Whether the button is disabled',
+    },
+  },
 };
-````
-Disbaled state of button showing in below
-````bias
-export const Disable = Template.bind({});
-Disable.args = {
-    colorVariant: "primary",
-    label: "Disable",
-    isDisabled: true,
-    block: false,
-    size: "medium",
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+```
+
+<img width="1872" height="985" alt="image" src="https://github.com/user-attachments/assets/009fe243-dc1d-466b-b4b7-9c7152f870e8" />
+
+Create multiple stories as plain exported objects — no template/bind step needed:
+
+```tsx
+export const Default: Story = {
+  args: {
+    text: 'Default Button',
+    style: 'filled',
+    color: 'primary',
+    size: 'medium',
+    disabled: false,
+  },
 };
-````
+
+export const Disabled: Story = {
+  args: {
+    text: 'Disabled Button',
+    disabled: true,
+  },
+};
+```
+
+`RdsButton`'s current props also include `isLoading`, `shape` (`pill` | `rectangle`), `textCase`, `state`, `layout` (`icon+text` | `icon-only` | `text-only`), `showLeftIcon`, `showRightIcon`, `changeLeftIcon`, and `changeRightIcon` — see `raaghu-elements/rds-button/rds-button.stories.tsx` for the full, current example with all of them in use.
+
+Run Storybook (`npm run storybook`) and you'll see your component's stories in the sidebar.
+
+<img width="1538" height="918" alt="Screenshot 2026-07-16 175057" src="https://github.com/user-attachments/assets/cd4b9bab-5e12-470b-9d98-30e3626253e9" />
+
 ### Control
-Control allows you to tweak and customize the properties or props of a component in Storybook without modifying the source code. For a button component, you can use controls to change its text, color, size, and other relevant properties. This is particularly helpful for testing different configurations and states of your components.
 
-There is control pannel in storybook UI. It will show the multiple control.
+Control lets you tweak a component's props in Storybook without touching the source code — for `RdsButton`, this means changing its text, style, color, size, shape, and other props live, useful for testing different configurations and states.
 
-![fe17ad99-a564-4927-adc5-f983ca9482b4](https://github.com/Wai-Technologies/raaghu-react/assets/157368672/254dd0bc-e6af-4bc5-9b68-ac1910fdd90c)
+The Controls panel in the Storybook UI shows every control declared in `argTypes`. For the current `RdsButton`, that's 14 controls: `text`, `style`, `color`, `size`, `disabled`, `isLoading`, `shape`, `textCase`, `state`, `layout`, `showLeftIcon`, `showRightIcon`, `changeLeftIcon`, `changeRightIcon`.
 
+<img width="1526" height="835" alt="Screenshot 2026-07-16 175211" src="https://github.com/user-attachments/assets/08f59cdb-73da-47af-be58-48cffbf65a34" />
 
-#### DOCS
-Documentation in Storybook is often generated using addons like @storybook/addon-docs. It allows you to write documentation for your components directly within your story files using a combination of Markdown and TSX. This documentation can be accessed from the Storybook interface, making it easier for developers to understand how to use your components.
-![80ec292d-208a-4719-8e1e-2c098c7289fd](https://github.com/Wai-Technologies/raaghu-react/assets/157368672/36d425a8-f002-4cf8-9521-37f5398f0202)
+### Docs
+
+Documentation is generated automatically via `@storybook/addon-docs` when a story has `tags: ['autodocs', ...]` set (as shown above). It renders a live canvas, an auto-generated usage code snippet, and a props table — all derived directly from your `argTypes` and `Default` story args, so it's always in sync with the actual component as long as `argTypes` stays accurate.
