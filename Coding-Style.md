@@ -1,50 +1,58 @@
-# Auto formatting
+# Linting
 
-We use [Prettier](https://prettier.io/) to keep our code style consistent. You do not have to worry about formatting your source code as Prettier will take care of it for you. We ensure the code stays consistent by running Prettier as a pre-commit hook.
+This project uses **ESLint** (not Prettier) to keep code consistent — there is no Prettier dependency, no `.prettierrc`, and no pre-commit formatting hook in this repo. Run it manually or let your editor's ESLint integration flag issues as you type:
 
-> If you use VS Code, you can use [this plugin](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) to help you run the formatter on save. Be sure to set **"prettier.requireConfig": true** in your user settings to only use Prettier in projects with a prettier config (to prevent its default settings from being applied to all code).
+```bash
+npm run lint        # eslint .
+npm run type-check  # tsc --noEmit
+```
 
-Prettier handles elements of formatting including:
+`eslint.config.js` wires up:
 
-- Single quotes (usually). Exceptions which use double quotes:
-  - JSX attributes
-  - Strings with single quotes inside
-- 2 spaces for indentation
-- Semicolons
-- Curly braces around conditionals and loops
-- Open curly braces don't go on a separate line
+- `@eslint/js` recommended rules
+- `typescript-eslint` recommended rules
+- `eslint-plugin-react-hooks` (`exhaustive-deps` as a warning)
+- `eslint-plugin-react-refresh` (relaxed for library files, since they intentionally export both components and utilities from the same file)
+- `eslint-plugin-storybook` recommended rules for `.stories.tsx` files
+
+Rules are relaxed for `*.test.{ts,tsx}`, `*.stories.{ts,tsx}`, and files under `tests/` (`no-console` and `no-explicit-any` are turned off there).
+
+> If you want consistent formatting (quotes, indentation, brace style) in your editor, that's currently down to your own editor settings / EditorConfig — it is **not** automated by this repo's tooling. If you're proposing to add Prettier + a pre-commit hook, raise it as its own PR rather than assuming it's already there.
 
 # Other guidelines
 
 ## JSDoc
 
-Use JSDoc comments for function, interfaces, enums, and classes. Be sure to include comments describing the item's functionality.
+Use JSDoc comments for functions, interfaces, enums, and classes. Include comments describing the item's functionality.
 
-In TS files, do not include annotations in your doc comments which TS could infer from the context. These include:
+In TS files, don't include annotations in your doc comments that TS can already infer from context. These include:
 
-- Type annotations (example: {string} in @param {string} foo)
-- Class-related tags: @class, @member, @abstract, @extends, @constructor, @implements, @member, @memberof, @static, @protected
-- @export, @exports, @async, @constant, @enum, @function, @interface, @readonly, @typedef
-- @private (using @internal is okay to indicate something which is exported from its file is not meant as a public API; not necessary to use on private class members)
-- @this: outside a class, include this: sometype as the first parameter in the function signature (it won't be included at runtime but tells TS the type of this)
-(Exception: If the file is in JS, please DO use the extra type annotations to help with maintainability! This mostly just applies to build scripts.)
+- Type annotations (example: `{string}` in `@param {string} foo`)
+- Class-related tags: `@class`, `@member`, `@abstract`, `@extends`, `@constructor`, `@implements`, `@memberof`, `@static`, `@protected`
+- `@export`, `@exports`, `@async`, `@constant`, `@enum`, `@function`, `@interface`, `@readonly`, `@typedef`
+- `@private` (`@internal` is fine to indicate something exported from its file isn't meant as a public API; not necessary on private class members)
+- `@this`: outside a class, include `this: SomeType` as the first parameter in the function signature instead (it won't be included at runtime but tells TS the type of `this`)
 
-## Use camelCase when naming objects, functions, and instances.
+(Exception: if the file is plain JS, do use the extra type annotations to help with maintainability — this mostly applies to build scripts, e.g. `scripts/emit-declarations.js`.)
 
-This applies regardless of whether the function is internal or exported.
+## Use camelCase for objects, functions, and instances
+
+Applies regardless of whether the function is internal or exported.
 
 **Good**
 
-````bias
+```ts
 const thisIsMyObject = {};
 function thisIsMyFunction() {}
-````
-For utility files exporting a single function, the filename should be identical to the function's name (casing and all).
+```
 
-**Use PascalCase for classes / components / interfaces**
+For utility files exporting a single function, the filename should match the function's name (casing and all).
+
+## Use PascalCase for classes / components / interfaces
 
 **Good**
-````bias
+
+```tsx
 class User {
   constructor(options) {
     this.name = options.name;
@@ -52,14 +60,16 @@ class User {
 }
 
 // React component
-const MyComponent = props => <div>{props.name}</div>;
+const MyComponent = (props) => <div>{props.name}</div>;
 
-interface ISampleInterface {
+interface SampleInterface {
   name: string;
 }
-````
+```
+
 **Bad**
 
+```tsx
 class user {
   constructor(options) {
     this.name = options.name;
@@ -67,12 +77,24 @@ class user {
 }
 
 // React component
-const myComponent = props => <div>{props.name}</div>;
+const myComponent = (props) => <div>{props.name}</div>;
 
 interface sampleInterface {
   name: string;
 }
-Use prefixed underscores to identify private consts, methods, and functions
+```
+
+## No `I` prefix on interfaces
+
+This codebase does **not** prefix interfaces with `I` (e.g. `IPerson`) — that convention has been fully retired. Every interface in the current codebase follows `RdsXxxProps` / `RdsCompXxxProps` (see `CONTRIBUTING.md`'s naming conventions table), for example:
+
+```34:34:raaghu-elements/rds-button/rds-button.tsx
+export interface RdsButtonProps extends Omit<ButtonProps, 'variant' | 'style' | 'component'> {
+```
+
+Use prefixed underscores to identify private consts, methods, and functions:
+
+```ts
 const _privateConst = 1;
 
 class Foo {
@@ -82,17 +104,8 @@ class Foo {
 function _privateFunction() {
   // ...
 }
-````
+```
 
-**Interface prefixing**
+## Avoid generic words like Core, Utility, Common, or Helper in names
 
-Historically we've prefixed all interface names (and sometimes type names) with I, for example IPerson. In newer code, we're dropping this prefix.
-
-Until all code is updated, please follow the convention for the package you're working in. This is enforced by lint rules.
-
-**Avoid including the words Core, Utility, Common, or Helper in names**
-
-These words are generic and don't convey any meaning; use more descriptive words.
-
-
-
+These words don't convey meaning on their own — use more descriptive names instead.
