@@ -1,106 +1,175 @@
-# How to Become a Contributor to Raaghu Design System
+# How to Contribute to Raaghu React
 
-Welcome to the **Raaghu Design System**. We’re really excited to have you here! If you’ve ever wanted to be part of an open-source project, this is your chance. It’s super easy. Whether you’re an experienced developer or just starting out, we’ve made the process simple for everyone. So, let’s get you ready to become part of this amazing community and start contributing today!"
+Thank you for contributing to the Raaghu Design System. Contributions may include bug fixes, components, tests, accessibility improvements, documentation, design-token work, and issue reports.
 
-***
+The repository is public. You do **not** need to complete an access form or wait for repository access to contribute. External contributors can fork the repository and open a pull request.
 
-### Step 1: Access the Raaghu Design System
+## 1. Read the project guidelines
 
-To begin, navigate to the [Raaghu Design System](https://github.com/Wai-Technologies/raaghu-react). You’ll find everything you need here, from the project code to documentation.
+Before starting:
 
----
+- Read [`CONTRIBUTING.md`](https://github.com/Wai-Technologies/raaghu-react/blob/development/CONTRIBUTING.md).
+- Read the [`CODE_OF_CONDUCT.md`](https://github.com/Wai-Technologies/raaghu-react/blob/development/CODE_OF_CONDUCT.md).
+- Search [existing issues](https://github.com/Wai-Technologies/raaghu-react/issues) and pull requests.
+- Discuss substantial changes through an issue before implementing them.
 
-### Step 2: Go to the Contributor Section
+This project does not currently require a separate Contribution License Agreement.
 
-Once you’re on the repository page, click on the [**Wiki**](https://github.com/Wai-Technologies/raaghu-react/wiki) tab. Inside the Wiki, look for the [**Contributors**](https://github.com/Wai-Technologies/raaghu-react/wiki/Become-a-Contributor) section and open it.
+## 2. Fork and clone the repository
 
----
-
-### Step 3: Become a Contributor
-
-On the Contributor page, you will find a tab labeled **Become a Contributor**. Click on it, and you’ll be directed to a form that you need to fill out. Once submitted, you’ll receive access to the repository within 24 hours.
-
- [**Become a Contributor**](https://forms.office.com/Pages/ResponsePage.aspx?id=nEr6LW6UGkiKN2gXzr0IrDk-_LaZV0hFhKE3DTwyjX9URVdHVVZVN0ZKQVhMWklOVVQzWlZaODBDOS4u)
-
----
-
-### Step 4: Clone the Project
-
-After you gain access, you can clone the repository to your local machine to start working on it:
+External contributors should select **Fork** on GitHub, then clone their fork:
 
 ```bash
-https://github.com/Wai-Technologies/raaghu-react.git
+git clone https://github.com/<your-github-username>/raaghu-react.git
+cd raaghu-react
+git remote add upstream https://github.com/Wai-Technologies/raaghu-react.git
 ```
----
-### Step 5: Create a New Branch
 
-Before making any changes, create a new branch from the development branch. Your branch name should follow this format:
-
-For tasks, use:
+Repository collaborators with write access may clone the main repository directly:
 
 ```bash
-users/your-name/task-brief-description
+git clone https://github.com/Wai-Technologies/raaghu-react.git
+cd raaghu-react
 ```
 
-For example:
+## 3. Install dependencies
+
+Raaghu React requires Node.js 20.19+ or 22.12+ and uses npm:
 
 ```bash
-users/abhishek/task-creating-sidebar-component 
-```
-For bug fixes, use:
-```bash
-users/your-name/bug-brief-description
+npm install
 ```
 
-For example:
+Useful development commands:
 
 ```bash
-users/abhishek/bug-fix-sidebar-overflow
+npm run storybook  # Storybook on port 6006
+npm run dev        # Vite development server
+npm test           # Jest unit tests
 ```
 
-* Use lowercase letters only.
-* Include slashes and dashes exactly as shown.
----
+## 4. Create a branch from `development`
 
-### Step 6: Start exploring the storybook
-Once your branch is created, you’re all set to start coding. Don’t hesitate to use the Wiki for guidance on development. If you need help with the project structure or components, the Wiki has plenty of resources to help you along the way.
+Update your local `development` branch:
 
----
-## Step 7: Submit a Pull Request
+```bash
+git fetch upstream
+git switch development
+git pull upstream development
+```
 
-When your task is complete, commit your changes and submit a Pull Request (PR) to the `development` branch. Our team will review your work and, if everything looks good, we’ll merge it into the project.
+Create a focused feature or fix branch using the repository convention:
 
-### Pull Request Format
+```bash
+git switch -c user/<name>/<task>
+```
 
-When submitting your PR, please follow this format to ensure clarity and consistency:
+Examples:
 
-1. **Title:**
-   - Clearly describe what the PR addresses or solves.
-   - Use the format:
-     1. For Task: `Completed Task: Brief Summary`
-     - Example: `Completed Task: Added Sidebar Component`
-     2. For Bug: `Resolved Bug: Bug Summary`
-     - Example: `Resolved Bug: Fixed Sidebar Overflow on Small Screens
- `
+```text
+user/sagar/add-sidebar-loading-state
+user/sagar/fix-modal-focus
+```
 
-2. **Description:**
-   - Provide a detailed description of the work done in the PR.
-   - Include the following:
-     - **Summary of changes**: What has been implemented or fixed.
-     - **Issue reference**: If the PR is related to a specific issue, link it.
-     - **Additional context**: Any other details that might help in understanding the PR.
+Use `user/`, not `users/`. Keep the task description lowercase and separate words with hyphens.
 
-3. **Screenshots:**
-- Include relevant screenshots demonstrating the functionality of the feature or bug fix. This helps reviewers quickly understand the changes made.
+## 5. Make the change
 
-4. **Checklist:**
-- Make sure to include the following checklist in your PR to ensure that everything has been covered:
+Follow the project conventions:
 
-In below image you can see the example for the Pull Request:
+- Elements use the `rds-` folder/class prefix.
+- Higher-level components use `rds-comp-`.
+- Use typed props and set the component `displayName`.
+- Use `var(--rds-*)` design tokens instead of hardcoded colors and spacing.
+- Add or update Storybook stories.
+- Add Jest/Testing Library coverage, including `jest-axe`.
+- Ensure interactive behavior works with a keyboard.
+- Update documentation for public API changes.
 
-![image](https://github.com/user-attachments/assets/d4a9a3e6-32d8-43c0-a442-8cb928d64bf0)
+See these wiki pages for details:
 
-***
+- [Component Creation](./Component-Creation)
+- [Component Design](./Component-Design)
+- [Coding Style](./Coding-Style)
+- [Accessibility](./Accessibility)
 
-# **Congratulations!**
-Once your Pull Request is merged, you’ll officially become a contributor to Raaghu React Design System! Thank you for being a part of this project. We look forward to seeing your contributions grow.
+## 6. Verify locally
+
+Run checks relevant to your change:
+
+```bash
+npm run lint
+npm run type-check
+npm test
+npm run build
+```
+
+For component or visual changes, also run:
+
+```bash
+npm run storybook
+npm run test:storybook
+npm run size
+```
+
+Fix new errors and warnings before opening the pull request.
+
+## 7. Commit and push
+
+Use a clear commit message:
+
+```bash
+git add .
+git commit -m "feat(button): add loading state"
+git push -u origin user/<name>/<task>
+```
+
+Do not commit generated build output, local configuration, secrets, or unrelated changes.
+
+## 8. Open a pull request
+
+Open the pull request against the main repository's **`development`** branch.
+
+PR titles follow:
+
+```text
+type(scope): description
+```
+
+Examples:
+
+```text
+feat(button): add loading state
+fix(modal): restore focus after closing
+docs(wiki): update accessibility guidance
+test(datepicker): add keyboard coverage
+```
+
+Use the repository's pull request template and include:
+
+- A concise summary and motivation
+- `Fixes #<issue-number>` or a related issue link
+- The type of change
+- Testing performed and reproduction instructions
+- Screenshots or recordings for visible UI changes
+- Documentation and migration details for public API changes
+
+Complete the checklist in `.github/pull_request_template.md`.
+
+## 9. Respond to review and CI
+
+Maintainers may request changes. Push follow-up commits to the same branch; the pull request updates automatically.
+
+Every PR may run:
+
+- Unit and type checks
+- Style governance
+- Bundle-size checks
+- Storybook tests
+- Chromatic visual regression checks
+
+Do not merge until required checks pass and the required reviewers approve the change.
+
+## After merging
+
+Once your pull request is merged, GitHub recognizes your contribution automatically. Thank you for helping improve Raaghu React.
