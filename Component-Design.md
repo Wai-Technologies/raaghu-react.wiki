@@ -138,7 +138,7 @@ There is no shared `IRenderFunction` abstraction in Raaghu. Avoid untyped callba
 
 ## Refs and imperative APIs
 
-Function components and hooks are the project convention. Use `useRef` for local references and `forwardRef` when a reusable component must expose its root element to React 18 consumers:
+Function components and hooks are the project convention. Use `useRef` for local references. On React 19 a function component can accept `ref` as a plain prop; `forwardRef` also remains supported and is still used by existing components to expose their root element:
 
 ```tsx
 const RdsExampleInput = React.forwardRef<HTMLInputElement, RdsExampleInputProps>(
