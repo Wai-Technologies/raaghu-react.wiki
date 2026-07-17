@@ -1,115 +1,85 @@
 ## Favor composition over inheritance
-Even as the ES6 Javascript standard is giving us the "class" keyword, we should stay away from inheritance as a model for extending functionality. Inheritance forces a single linear path within which to extend functionality. Functionality from different aspects or domains are added in arbitrary nodes along this path. Eventually, the functionality of the subclasses is muddied with multiple responsibilities. Rather, given a composition model, each composed type can focus on its own purpose without compromising on flexibility. Further, it is easier to test each of these composed units rather than subclasses that are mixed in purpose.
 
-Inheritance also doesn't work with the new hooks-based function components.
+Even with the `class` keyword available in JavaScript, stay away from inheritance as a model for extending functionality. Inheritance forces a single linear path within which to extend functionality — functionality from different aspects or domains gets added at arbitrary points along that path, and eventually the subclass's responsibilities get muddied. A composition model lets each composed unit focus on its own purpose without compromising flexibility, and each unit is easier to test in isolation than a subclass mixed with multiple responsibilities.
 
-## Prefer function components in new code
-React 16.8 added support for [hooks in function components](https://reactjs.org/docs/hooks-intro.html). Hooks allow using state and most other React features without writing a class. They allow for much greater reusability and composability of behavior. Therefore, we recommend using function components in new code (but using classes is still allowed as well).
+Inheritance also doesn't compose well with hooks-based function components.
+
+In this codebase, every component in `raaghu-elements/` and `raaghu-components/` is a function component — there are no class components (`extends React.Component`) anywhere in the library.
+
+## Prefer function components
+
+React hooks (state, effects, refs, etc.) let you use most React features without writing a class, with better reusability and composability of behavior. All new components should be function components using hooks — this is not just a recommendation here, it's the current 100%-consistent convention across the codebase.
 
 ## Ref usage
-React exposes a special [ref prop](https://reactjs.org/docs/refs-and-the-dom.html) for components. Its behavior is different between intrinsic elements, class components, and function components:
 
-* For intrinsic/native elements such as <div> or <a>, it returns a reference to the underlying HTML/DOM element object, allowing you access to its API.
-* For class components, it exposes the class instance and its public API.
-* For function components, it returns nothing by default, but components use [React.forwardRef](https://reactjs.org/docs/reactapi.html#reactforwardref) to expose a reference to the component's root DOM element.
+React's `ref` prop behaves differently depending on the target:
 
+- For intrinsic/native elements such as `<div>` or `<a>`, it returns the underlying DOM element.
+- For class components, it exposes the class instance and its public API (not used in this codebase).
+- For function components (pre-React 19), `ref` returns nothing by default unless the component uses `React.forwardRef` to expose a reference to its root DOM element or an imperative handle.
 
-**Although it's possible to access a class component's public API using ref, we don't recommend this:**
+This project's `peerDependencies` allow React `>=18.0.0` or `^19.0.0`. On React 19, function components can accept `ref` as a plain prop without wrapping in `forwardRef` — but since this library needs to support React 18 consumers too, components here still use `React.forwardRef` for compatibility. See `rds-comp-date-and-time-picker.tsx` for a real example:
 
-* It will stop working if the component is converted to a function component
-* It's more error-prone:
-  * If the component wraps itself in a higher order component or decorator, the ref will return the wrapper component rather than what you intended to access.
-  * Accessing the full component's public methods is probably not desirable. It isn't exactly intended to access public render or to allow the consumer to call componentWillUnmount, despite these being publicly exposed to React.
-
-## Consuming a component's public API
-
-There ARE limited cases where a component should expose a public API contract. It's recommended to do things declaratively in React, but there are some scenarios which are perhaps easier to do imperatively:
-
-1. Exposing a focus method (or similar)
-2. Accessing current values of uncontrolled prop values (such as the current value of a TextField)
-
-In Raaghu React, we do the following for components which expose an imperative API surface:
-
-1. Define an I{ComponentName} interface which only exposes the methods intended to be supported.
-2. Add a prop componentRef?: IRefObject<IComponentName>
-
-In the consuming code, you can create a ref with React.createRef (class components) or React.useRef (function components) and pass it as the componentRef prop.
-
-Example usage of componentRef to access the ITextField interface:
-````bias
-const FooFunc: React.FunctionComponent = () => {
-  const textField = React.useRef<ITextField>(null);
-
-  React.useEffect(() => {
-    textField.current?.focus();
-    console.log(textField.current?.value);
-  }, []);
-
-  return <TextField componentRef={textField} />;
-};
-
-class FooClass extends React.Component {
-  private _textField = React.createRef<ITextField>(null);
-
-  public render() {
-    return <TextField componentRef={this._textField} />;
+```tsx
+const CustomDateRangeLayout = React.forwardRef<
+  HTMLDivElement,
+  {
+    children: React.ReactNode;
+    selectedPreset: string;
+    onPresetSelect: (preset: DateRangePreset) => void;
   }
+>((props, ref) => {
+  // ...
+});
+```
 
-  public componentDidMount() {
-    this._textField.current?.focus();
-    console.log(this._textField.current?.value);
-  }
-}
-````
+## Exposing an imperative API
 
-## Setting up the componentRef
-This section is about how to set up **componentRef** for a new component, not how to use it.
+There are limited legitimate cases where a component needs to expose more than just its root DOM node via ref — e.g. exposing a `focus()` method, or reading the current value of an uncontrolled input.
 
-For function component, use **useImperativeHandle**. (As a bonus, this example also shows how to use **forwardRef**.) For class components, use **initializeComponentRef**.
-````bias
-import { IRefObject } from '@raaghu/react/lib/Utilities';
+This codebase does **not** use a custom `componentRef`/`IRefObject`/`initializeComponentRef` abstraction (that pattern belongs to Fluent UI, not `raaghu-react` — there is no such utility exported from this package). Instead, use plain React APIs directly:
 
-interface IFoo {
+```tsx
+interface FooHandle {
   focus(): void;
   otherMethod(): number;
   readonly someValue: string;
 }
 
-interface IFooProps extends React.RefAttributes<HTMLDivElement> {
-  componentRef?: IRefObject<IFoo>;
+interface FooProps extends React.RefAttributes<FooHandle> {
+  // component props here
 }
 
-const FooFunc: React.FunctionComponent<IFooProps> = React.forwardRef<HTMLDivElement, IFooProps> => {
-  React.useImperativeHandle(props.componentRef, () => ({
-    focus: () => /* do stuff to focus */,
-    otherMethod: () => /* do stuff */,
-    someValue: /* value here */
+const Foo = React.forwardRef<FooHandle, FooProps>((props, ref) => {
+  React.useImperativeHandle(ref, () => ({
+    focus: () => {
+      /* do stuff to focus */
+    },
+    otherMethod: () => {
+      /* do stuff */
+      return 0;
+    },
+    get someValue() {
+      /* return value here */
+      return '';
+    },
   }));
 
   return <div>...</div>;
-}
+});
+```
 
-import { initializeComponentRef } from '@raaghu/react/lib/Utilities';
+Consuming code creates a ref with `React.useRef` and passes it directly as `ref` — there's no separate `componentRef` prop convention to remember:
 
-class FooClass extends React.Component {
-  constructor(props) {
-    super(props);
-    // must be inside the constructor
-    initializeComponentRef(this);
-  }
+```tsx
+const Example: React.FunctionComponent = () => {
+  const fooRef = React.useRef<FooHandle>(null);
 
-  public get someValue() {
-    // return value here
-  }
+  React.useEffect(() => {
+    fooRef.current?.focus();
+    console.log(fooRef.current?.someValue);
+  }, []);
 
-  public focus() {
-    // do stuff to focus
-  }
-
-  public otherMethod() {
-    // do stuff
-  }
-}
-````
-
-**We no longer recommend using BaseComponent due to its negative performance and bundle size implications.**
+  return <Foo ref={fooRef} />;
+};
+```
