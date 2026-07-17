@@ -18,7 +18,7 @@ React's `ref` prop behaves differently depending on the target:
 - For class components, it exposes the class instance and its public API (not used in this codebase).
 - For function components (pre-React 19), `ref` returns nothing by default unless the component uses `React.forwardRef` to expose a reference to its root DOM element or an imperative handle.
 
-This project's `peerDependencies` allow React `>=18.0.0` or `^19.0.0`. On React 19, function components can accept `ref` as a plain prop without wrapping in `forwardRef` — but since this library needs to support React 18 consumers too, components here still use `React.forwardRef` for compatibility. See `rds-comp-date-and-time-picker.tsx` for a real example:
+This project's `peerDependencies` require React `^19.0.0` (React 19 only). On React 19, function components can accept `ref` as a plain prop without wrapping in `forwardRef`. Many existing components in this codebase still use `React.forwardRef`, which remains fully supported in React 19, so that usage is retained; new components may accept `ref` as a plain prop instead. See `rds-comp-date-and-time-picker.tsx` for a real `forwardRef` example:
 
 ```tsx
 const CustomDateRangeLayout = React.forwardRef<
