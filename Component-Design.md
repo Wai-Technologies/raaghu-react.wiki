@@ -1,365 +1,272 @@
-## Basic expectations for every component
-* The component can always provide id, className, style, aria-* and data-* attributes on the container of a component.
+# Component Design
 
-* If the component represents a standard HTML element (e.g. Button), we should mix in the valid root props using the getNativeProps utility so that we can let the user use native functionality as expected.
+This page defines the expected design and API conventions for new Raaghu React elements and components.
 
-* If the component hosts clickable elements, there must be a way to inject data-* attributes onto the clickable components. This enables test automation to be built downstream.
+## Build small components and compose them
 
-* Interactable elements must be accessible via keyboard, mouse, and touch. Nothing can be ONLY interactable by mouse.
+Prefer focused building blocks over one component that owns unrelated rendering, state, and behavior. Complex components should compose elements, hooks, and small internal helpers.
 
-## Build many smaller components and compose them together.
+- `raaghu-elements/` contains fundamental UI building blocks.
+- `raaghu-components/` contains higher-level compositions.
+- `raaghu-layouts/` contains page and application-shell compositions.
 
-Often we want to build something complex, like a CommandBar. We see a picture of what we want and we build one giant component that does this. Then we find other scenarios that have overlaps. The CommandBar contains a SearchBox, a set of left side collapsible links and right side links. We may find we have other cases that just want a set of links, without the extra overhead. We may also find cases where we just want a single command bar item with a dropdown menu.
+Extract a subcomponent when it has an independent responsibility, can be tested separately, or is reused. Do not split a simple render tree merely to reduce line count.
 
-This is an example where instead of building a single large component, we should build more atomic building blocks that are puzzled together. While it may be more effort to think in smaller blocks, it makes the code easier to reuse and often simpler to maintain.
+## Component file structure
 
-## Use a .types.ts file to extract out the public contracts that should be supported and documented.
+Follow the existing colocated structure:
 
-A types file contains all of the interface contracts that the user should know about to use the component. It is the "contract" for the component. When we evaluate semantic versioning, we look through the changes to the types files to determine if the change is a major, minor, or patch.
+```text
+rds-{component}/
+├── rds-{component}.tsx
+├── rds-{component}.scss
+├── rds-{component}.stories.tsx
+├── rds-{component}.test.tsx
+└── rds-{component}.figma.tsx       # optional
+```
 
-If your component exposes public methods/properties (or an imperative handle for function components), define an interface for the component in the types file and implement the interface.
-````bias
-interface IButton {
-  /**
-   * Sets focus to the button element.
-   */
-  focus(): void;
+Higher-level components use the `rds-comp-` prefix.
+
+Keep the props interface beside the component by default:
+
+```tsx
+export interface RdsExampleProps {
+  text?: string;
+  disabled?: boolean;
 }
-````
-## Provide explicit return types for methods declared in .types.ts
+```
 
-**Bad:**
-````bias
-interface IButton {
-  /**
-   * Sets focus to the button element.
-   */
-  focus();
+Extract a `.types.ts` file only when the public contract is large or shared across multiple implementation files. Separate type files are not mandatory in this repository.
+
+## Public props and native behavior
+
+When wrapping an MUI or native element, extend its props and omit only genuine conflicts:
+
+```tsx
+import type { ButtonProps } from '@mui/material';
+
+export interface RdsExampleButtonProps
+  extends Omit<ButtonProps, 'variant' | 'component'> {
+  text?: string;
+  style?: 'filled' | 'outlined' | 'transparent';
 }
-````
-**Good: explicitly specify the return type of focus:**
-````bias
-interface IButton {
-  /**
-   * Sets focus to the button element.
-   */
-  focus(): void;
+```
+
+Forward remaining supported props to the semantic root so consumers can provide:
+
+- `id`
+- `className`
+- `style` and/or MUI `sx`
+- `aria-*` and `data-*`
+- native event handlers and other valid root attributes
+
+Merge consumer values without losing internal behavior:
+
+```tsx
+const RdsExample = ({ className, onClick, ...props }: RdsExampleProps) => {
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    // Internal behavior first, when applicable.
+    onClick?.(event);
+  };
+
+  return (
+    <button
+      {...props}
+      className={clsx('rds-example', className)}
+      onClick={handleClick}
+    />
+  );
+};
+```
+
+Be deliberate about spread order. A late `{...props}` can accidentally replace an internal class, handler, role, or accessibility attribute.
+
+> Raaghu does not provide Fluent UI's `getNativeProps` utility. Use typed MUI/native props and normal React prop forwarding.
+
+## Accessibility and interaction
+
+Use semantic HTML and MUI primitives wherever possible. Every interaction must work with keyboard, mouse, and touch.
+
+- Add an accessible name to every control.
+- Add `aria-label` to icon-only buttons.
+- Do not create clickable `<div>` or `<span>` elements when a `<button>` or `<a>` is appropriate.
+- Preserve visible focus.
+- Expose disabled, expanded, selected, checked, invalid, and busy states correctly.
+- Test keyboard behavior and run `jest-axe`.
+
+See the [Accessibility](./Accessibility) page for the complete checklist.
+
+## Prop naming
+
+- Component names use PascalCase: `RdsButton`, `RdsCompKanbanBoard`.
+- Props use camelCase.
+- Element prop interfaces use `RdsXxxProps`.
+- Component prop interfaces use `RdsCompXxxProps`.
+- Event callbacks use `onX`, such as `onChange`, `onClose`, or `onItemSelect`.
+- Boolean names should describe the `true` state clearly: `disabled`, `isLoading`, `showLeftIcon`, `open`.
+
+Do not force every boolean into a negative name such as `hidden` or `unselected`. Choose the clearest API and document its default value.
+
+Use narrow unions when valid options are known:
+
+```ts
+type ButtonSize = 'small' | 'medium' | 'large';
+```
+
+## Children, slots, and custom rendering
+
+Prefer composition through `children` or explicitly named `ReactNode` slots:
+
+```tsx
+interface CardProps {
+  children: React.ReactNode;
+  header?: React.ReactNode;
+  footer?: React.ReactNode;
 }
-````
+```
 
-## Naming guidance
+Use a typed render callback only when the consumer needs runtime context:
 
-## Flags (Booleans)
-Property flags should be as consistent as possible with given html guidelines.
-
-The names should reflect the exceptional case. If something is visible by default, the name should be **hidden**. If something is selected by default, the name should be **unselected**. By doing this, it becomes really clear to the consumer what the default value for the flag is (the opposite of the name) and it makes it easy to use the component in its default state without guessing which flag needs to be set for it to be used (e.g. Panels have an isOpen flag that MUST be set to true for them to show up... that's a bad developer experience as it requires them to read through all of the property descriptions in order to understand how to get the Panel to show up.)
-
-If a flag needs to be targeted at a specific subject (the foo label), prefix the flag with the subject: fooLabelHidden. The subject should be easy to understand; avoid unclear generalizations.
-
-Avoid prefixed subjects if it pertains to the primary subject of the component. (for TextField, “disabled” is good enough for a flag controlling the disabled state of the input element.)
-
-## Custom render methods
-In cases where you wish to give the user a way to render a custom version of a thing, follow the convention onRenderSubject. It should also use the IRenderFunction interface defined in common, which takes in props and a defaultRender function and returns a JSX element:
-
-BAD: renderItem: (item: any, foo: any, bar; any) => JSX.Element
-
-GOOD: onRenderItem: IRenderFunction<IItemProps>
-
-## Use arrow function properties to avoid ALL binds
-When we use bind, it means that the function is recreated every time, which is an anti-pattern.
-
-BAD:
-````bias
-class Foo extends React.Component {
-  public render() {
-    return <button onClick={this._onClick.bind(this)}>Click me</button>;
-  }
-
-  private _onClick(ev: React.MouseEvent) {}
+```ts
+interface Column<Row> {
+  key: keyof Row;
+  renderCell?: (row: Row) => React.ReactNode;
 }
-````
-Instead we can use an arrow function property as it will always be bound to the component.
+```
 
-GOOD:
-````bias
-class Foo extends React.Component {
-  public render() {
-    return <button onClick={this._onClick}>Click me</button>;
-  }
+There is no shared `IRenderFunction` abstraction in Raaghu. Avoid untyped callbacks with multiple `any` parameters.
 
-  private _onClick = (ev: React.MouseEvent) => {};
-}
-````
+## Refs and imperative APIs
 
-## For gathering refs, use React.createRef
+Function components and hooks are the project convention. Use `useRef` for local references and `forwardRef` when a reusable component must expose its root element to React 18 consumers:
 
-String refs are deprecated. Don't use them. Also don't use inline-created functions.
+```tsx
+const RdsExampleInput = React.forwardRef<HTMLInputElement, RdsExampleInputProps>(
+  (props, ref) => <input ref={ref} {...props} />,
+);
+```
 
-Bad:
-````bias
-class Foo extends React.Component {
-  public render() {
-    return <div ref="root" />;
-  }
-}
-````
-Bad:
-````bias
-class Foo extends React.Component {
-  public render() {
-    return <div ref={el => (this._root = el)} />;
-  }
-}
-````
-Good:
+Use `useImperativeHandle` only when a component has a justified imperative API such as `focus()` or grid actions. Type that handle explicitly and keep it minimal.
 
-**React.createRef** creates a reference object that has the following type **{ current: T | null }**, where T is the element to reference (either a dom node or a react component). You set the reference by passing the reference object as the ref prop. You can then subsequently access the reference through the **.current** property on the reference object elsewhere in your code.
-````bias
-class Foo extends React.Component {
-  // Create the reference object that will be used for setting and accessing the reference
-  private _root = React.createRef<HTMLButtonElement>();
+Do not use string refs, class-component ref patterns, or a custom `componentRef` abstraction.
 
-  public render(): JSX.Element {
-    // Set the reference by passing the reference object as the ref prop
-    return <button ref={_root} onClick={this._onClick} />;
-  }
+## Lists and keys
 
-  private _onClick(): void {
-    // Access the reference through the .current property on the reference object
-    this._root.current.focus();
-  }
-}
-````
+Use a stable identifier from the data:
 
-Note that it's very critical you do NOT inline the functions in render! This causes weird side effects, because the function is recreated. If you do this, React will call your function with null to clear it, and then render, and then once complete, will call it again with the element. This creates timing issues where your ref may be null when you didn't expect.
+```tsx
+{items.map((item) => (
+  <Item key={item.id} item={item} />
+))}
+```
 
-## Use unique keys for items in a mapped array, avoid indices for keys
+Avoid array indexes when items can be inserted, removed, filtered, or reordered. Index keys are acceptable only for truly static lists with no item state.
 
-````bias
-class Foo extends React.Component {
-  public render() {
-    return (
-      <div>
-        {this.props.items.map((item, index) => (
-          <div key={item.key}>
-            <input type="text" />
-          </div>
-        ))}
-      </div>
-    );
-  }
-}
-````
+Inline mapping is valid. Extract an item component when it has meaningful behavior, state, rendering cost, or reuse—not merely because it appears inside `map`.
 
-When you need to map data, require that your data have unique ids available. When you map the data to content, use the id as the item's key. This helps React's dom diffing to understand which elements represent which items.
+## Root-element overrides
 
-When your code uses index as the key, this can cause unexpected side effects. For example, say that each component you map items to maintains some internal state, like the value in an uncontrolled input box. Removing an item in the array will not reset that state and react will think the first text box still represents key "0", which is actually now a different item, and thus will not re-render the component, leaving the old state intact.
+Raaghu does not have a project-wide `as` or `component` prop convention. Do not advertise polymorphism unless the wrapper preserves:
 
-So lesson is, use actual unique ids for items that come from the data, rather than generated by the ux component, and thus require that your data has ids so that you can use that as a unique identifier for rendering.
+- Correct prop inference for the selected root
+- The corresponding ref type
+- Semantic and accessible behavior
+- MUI's polymorphic typing where applicable
 
-## Avoid nesting content in an array, wrap mapped content in component instead.
+Prefer a predictable semantic root unless multiple root elements are a real product requirement.
 
-When we do inline mapped entries, we want to inline the content in the map:
+## Events and effects
 
-Bad:
-````bias
-class Foo extends React.Component {
-  public render() {
-    return (
-      <div>
-        {items.map(item => (
-          <div key={item.key} onClick={this._onItemClick.bind(this, item)}>
-            {item.name}
-          </div>
-        ))}
-      </div>
-    );
-  }
-}
-````
-Better:
-````bias
-class Foo extends React.Component {
-  public render() {
-    return (
-      <div>
-        {items.map(item => (
-          <ItemComponent key={item.key} item={item} />
-        ))}
-      </div>
-    );
-  }
-}
+Prefer React event props. Use native listeners only for window/document-level behavior that React cannot express conveniently.
 
-class ItemComponent extends React.Component {
-  public render() {
-    let { item } = this.props;
-    return <div onClick={this._onClick}>{item.name}</div>;
-  }
+Always clean up listeners, observers, timers, subscriptions, and requests:
 
-  private _onClick = (ev: MouseEvent) => {};
-}
-````
-## Adding the option to override the root DOM element
+```tsx
+React.useEffect(() => {
+  window.addEventListener('resize', handleResize);
 
-Some components allow users to override the root DOM element that is rendered by the component. Our <Link /> component is one of these. The user can provide an as prop to specify the root element.
+  return () => {
+    window.removeEventListener('resize', handleResize);
+  };
+}, []);
+```
 
-When designing components you can choose to allow the user to do the same. The component should render a particular element by default but render the component passed through the as prop instead when it is provided. For example:
-````bias
-function MyLink({ as: Root = 'a', text = 'Hello' }) {
-  return <Root>{text}</Root>;
-}
-````
+Raaghu does not provide Fluent UI's `EventGroup` class.
 
-**Use React eventing, unless you need to use native.**
-Be aware that React eventing and DOM eventing are two different systems. They do not play well with each other. DOM event handlers will always fire BEFORE React events, regardless of the DOM structure. This can introduce unexpected bugs in code that mixes both React and native DOM eventing.
+## State management
 
-Unfortunately there are plenty of scenarios where we must mix the two systems together; for example, you may need to listen for application-wide clicks that bubble up to window in order to implement a light-dismiss behavior. Or perhaps you need to listen for window resizes. Or maybe you need to observe scroll events so that you can hide/show something.
+- Keep state close to the component that owns it.
+- Use props for controlled state and callbacks for changes.
+- Support controlled and uncontrolled modes only when the use case requires both.
+- Use `useState`/`useReducer` for values that affect rendering.
+- Use `useRef` for mutable values that must persist but should not trigger rendering.
+- Do not call `forceUpdate`.
+- Avoid mutable global or singleton component state.
+- Cancel requests and release resources when their owning component unmounts.
 
-One abstraction we use for native eventing is the EventGroup class. It is simple to use; there is an "on" method and an "off" method that wrap calling addEventListener in modern browsers (or attachEvent in legacy IE). Be sure to dispose the EventGroup instance on unmount.
+Static constants may live at module scope:
 
-## Root elements should have a component class name.
-Every component's root element should have a ms-Component class name. Additionally the user should be able to provide their own className via prop that should be added to the class list of the root element.
-
-If specific component elements need special classnames injected, add more classNames to props.
-
-A component's SCSS file should ONLY include files applicable to the component, and should not define styles for any other component.
-
-## Data/state management best practices
-### Things to flat out avoid
-
-Singletons and globals. Do not share state of a component via a singleton instance object. This is a pure anti-pattern for the following reasons:
-
-* Singletons have no lifetime and therefore can't initialize/clean up when they aren't used.
-* Singletons often paint you into a corner when you want more than one of the same thing on the page.
-* They are often difficult to test without polluting states required for other tests.
-* The make non-browser scenario reuse really difficult. (Build tooling, server side code.)
-
-Data and state should always follow the lifetime of the component that owns it. When that component is no longer needed, the state should be garbage collected, event handlers should be removed, and xhr requires spawned in that context should be cancelled.
-
-**Use const values global to a file, rather than as static members**
-Don't use public/private statics, use file scope.
-
-Bad:
-````bias
-class Foo {
-  private static DEFAULT_DELAY = 300;
-}
-````
-Good:
-````bias
+```ts
 const DEFAULT_DELAY = 300;
+```
 
-class Foo {}
-````
-Note: using file scopes minimizes the name down to 1 character, whereas this.REALLY_LONG_NAME doesn't minify the name. Caveat being that if you export it, minify won't touch exports.
+## Styling and class names
 
-## Use private members only for managing state local to a component that should not affect rendering when mutating
-Bad:
-````bias
-class Foo extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      isMounted: false
-    };
-  }
+Root and internal class names use the Raaghu BEM convention:
 
-  componentDidMount() {
-    this.setState({
-      isMounted: true
-    });
-  }
+```scss
+.rds-example { }
+.rds-example__icon { }
+.rds-example--disabled { }
 
-  render() {
-    return <div>Hello!</div>;
-  }
-}
-````
-Good:
-````bias
-class Foo extends React.Component {
-  private _isMounted: boolean;
+.rds-comp-example { }
+.rds-comp-example__header { }
+```
 
-  constructor(props) {
-    super(props);
-    this._isMounted = false;
-  }
+- Merge a consumer-provided `className` with the internal root class.
+- Keep component styles scoped to that component.
+- Use `var(--rds-*)` design tokens rather than hardcoded colors or spacing.
+- Do not use Fluent/Fabric `ms-*` classes or Fabric SCSS mixins.
+- Keep SCSS nesting shallow.
 
-  componentDidMount() {
-    this._isMounted = true;
-  }
+## RTL design
 
-  render() {
-    return <div>Hello!</div>;
-  }
-}
-````
-Basically privates should only be use for tracking this that in no way affect the frequency of render. In some cases, you many have an object which fires change events yet doesn't mutate, and you want to re-render on change events. In these cases, privates may be used to store the object reference.
+RTL support is a design requirement, but it is not yet consistently implemented across the existing library. New and modified components should:
 
-## Use component state only for managing local state that is private to a component that should trigger re-render on mutation
-Bad:
-````bias
-class Foo extends React.Component {
-  private _fooRocks: boolean;
+- Prefer logical properties such as `margin-inline-start`, `padding-inline`, `inset-inline-end`, and `border-start-start-radius`.
+- Avoid hardcoded left/right positioning when the meaning is start/end.
+- Mirror directional icons where appropriate.
+- Verify the component under `dir="rtl"`.
 
-  render() {
-    return <div onClick={this._onClick}>Foo {this._fooRocks ? 'rocks' : 'rolls'}</div>;
-  }
+Do not use old Fabric RTL macros; they are not part of this project.
 
-  private _onClick = (): void => {
-    this._fooRocks = !this._fooRocks;
-    this.forceUpdate();
-  }
-````
-Good:
-````bias
-class Foo extends React.Component {
-  constructor() {
-    super(props);
+## Public API and semantic versioning
 
-    this.state = {
-      fooRocks: false
-    };
-  }
+Treat exported props, callbacks, unions, slots, ref handles, and behavior as the public contract.
 
-  render() {
-    return <div onClick={this._onClick}>Foo {this._fooRocks ? 'rocks' : 'rolls'}</div>;
-  }
+- Removing or changing an existing public contract may require a major release.
+- Adding an optional backward-compatible capability is normally minor.
+- An internal fix with no API change is normally patch-level.
 
-  private _onClick = (): void => {
-    this.setState({
-      fooRocks: !this.state.fooRocks
-    });
-  }
-````
+When changing a public API, update:
 
-## CSS class name guidelines
-TODO: include our class name guidelines.
+- The implementation and barrel exports
+- Type declarations
+- Storybook stories and controls
+- Unit and accessibility tests
+- README/wiki examples
+- `CHANGELOG.md`
 
-Example:
+## Definition of done
 
-ms-Component-area--flags
+A new component should include:
 
-## Style guidelines
-**Every component must be RTL friendly.**
-Be conscious of RTL support. In scss, do not hardcode left/right alignemnts and instead use the RTL macros:
-````bias
-.ms-Foo {
-  @include float(left);
-}
-````
-This will output the following rules in the output:
-````bias
-html[dir='ltr'] .ms-Foo {
-  float: left;
-}
-
-html[dir='rtl'] .ms-Foo {
-  float: right;
-}
-````
-Additionally try to have symmetrical paddings rather than using padding-right or left specifics.
-
-**Do not use Fabric Core classnames, but instead use Fabric Core SCSS mixins.**
-E.g. using ms-font-s classname in a component is forbidden. It makes overriding CSS rules really painful. Instead, use @include ms-font-m;
+- Typed props and `displayName`
+- Scoped SCSS using Raaghu tokens
+- A typed Storybook file with `autodocs` and status tags
+- Representative stories and interaction coverage
+- Jest/Testing Library tests
+- A `jest-axe` accessibility test
+- Keyboard behavior tests where applicable
+- Export from the appropriate barrel
+- Verification in light and dark themes
